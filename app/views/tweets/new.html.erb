@@ -1,0 +1,62 @@
+<h1>sanchaichiban</h1>
+<h3>新規投稿ページ</h3>
+<%= form_for @Tweet do |f| %>
+  <div class='form-group'>
+        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+            <div class='form-check'>
+                <%= tag.label class: 'form-check-label' do %>
+                    <%= tag.check_box class: 'form-check-input' %>
+                    <%= tag.text %>
+                <% end %>
+            </div>
+        <% end %>
+    </div>
+
+  <div class="field">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+
+
+
+
+  <div class="field">
+    <%= f.label :店名 %>
+    <%= f.text_field :name, :size => 30 %>
+  </div>
+
+
+ 
+
+  <div class="field">
+    <%= f.label :値段帯 %>
+    <%= f.number_field :price, :size => 10 %>
+  </div>
+
+
+  <div class="field">
+    <%= f.label :営業時間 %>
+    <%= f.number_field :time, :size => 10 %>
+
+  <div class="field">
+    <%= f.label :喫煙可否 %>
+    <%= f.select :tobacco, 
+    [["可", "可"], 
+    ["不可", "不可"], 
+    ["電子のみ", "電子のみ"]], include_blank: "選択して下さい" %>
+
+
+  <div class="field">
+    <%= f.label :レビュー %>
+    <%= f.text_area :about, :size => "30x2" %>
+  </div>
+
+  <%= f.submit "投稿" %>
+<% end %>
+
+<%= link_to "戻る", tweets_path %>
+
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <%= text_field_tag :tag %>
+    <%= submit_tag 'タグを追加' %>
+    <% end %>
